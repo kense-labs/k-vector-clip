@@ -14,5 +14,8 @@ fn main() {
     var out = vector_clip::ClipSpec { xmin: 0, ymin: 0, xmax: 10, ymax: 10, x0: 20, y0: 5, x1: 30, y1: 5 };
     let r2 = vector_clip::clip_path(out);
     assert(r2.ok && !r2.visible);
+    assert(vector_clip::clip_diagnostic(0) == "ok");
+    assert(vector_clip::clip_diagnostic(1) == "invalid_clip_rect");
+    assert(vector_clip::clip_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
