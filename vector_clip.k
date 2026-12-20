@@ -1,7 +1,7 @@
 namespace vector_clip;
 
 import std;
-import .internal.core;
+import .internal.vector_clip_core;
 
 struct ClipSpec {
     xmin: i64 = 0,
@@ -34,8 +34,8 @@ fn clip_path(req: ClipSpec&) -> ClipResult {
     if req.xmax <= req.xmin || req.ymax <= req.ymin {
         return ClipResult { ok: false, rc: 1, .. };
     }
-    let c0 = core::outcode(req.x0, req.y0, req.xmin, req.ymin, req.xmax, req.ymax);
-    let c1 = core::outcode(req.x1, req.y1, req.xmin, req.ymin, req.xmax, req.ymax);
+    let c0 = vector_clip_core::outcode(req.x0, req.y0, req.xmin, req.ymin, req.xmax, req.ymax);
+    let c1 = vector_clip_core::outcode(req.x1, req.y1, req.xmin, req.ymin, req.xmax, req.ymax);
     if (c0 & c1) != 0 {
         return ClipResult { ok: true, rc: 0, visible: false, .. };
     }
@@ -43,9 +43,9 @@ fn clip_path(req: ClipSpec&) -> ClipResult {
         ok:      true,
         rc:      0,
         visible: true,
-        cx0:     core::clamp_i64(req.x0, req.xmin, req.xmax),
-        cy0:     core::clamp_i64(req.y0, req.ymin, req.ymax),
-        cx1:     core::clamp_i64(req.x1, req.xmin, req.xmax),
-        cy1:     core::clamp_i64(req.y1, req.ymin, req.ymax),
+        cx0:     vector_clip_core::clamp_i64(req.x0, req.xmin, req.xmax),
+        cy0:     vector_clip_core::clamp_i64(req.y0, req.ymin, req.ymax),
+        cx1:     vector_clip_core::clamp_i64(req.x1, req.xmin, req.xmax),
+        cy1:     vector_clip_core::clamp_i64(req.y1, req.ymin, req.ymax),
     };
 }

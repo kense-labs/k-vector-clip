@@ -1,4 +1,4 @@
-namespace core;
+namespace vector_clip_core;
 
 import std;
 
