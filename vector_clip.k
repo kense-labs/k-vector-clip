@@ -24,13 +24,13 @@ struct ClipResult {
     cy1:     i64  = 0,
 }
 
-fn clip_diagnostic(rc: i64) -> const u8[:] {
+inline fn clip_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_clip_rect"; }
     return "unknown_error";
 }
 
-fn clip_path(req: ClipSpec&) -> ClipResult {
+inline fn clip_path(req: ClipSpec&) -> ClipResult {
     if req.xmax <= req.xmin || req.ymax <= req.ymin {
         return ClipResult { ok: false, rc: 1, .. };
     }
